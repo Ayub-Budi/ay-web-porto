@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "../globals.css";
+import "remixicon/fonts/remixicon.css";
 
 export const metadata: Metadata = {
   title: "Dashboard admin",
@@ -14,8 +15,8 @@ export default function AdminLayout({
 }>) {
   return (
     <html lang="id">
-      <body>
-        <section>{children}</section>
+      <body className="bg-[#f4f6fc] font-['Segoe_UI',system-ui,sans-serif] text-admin-ink [&_:focus-visible]:outline-admin-accent">
+        {children}
       </body>
     </html>
   );

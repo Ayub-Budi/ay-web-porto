@@ -7,8 +7,7 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { loginSchema } from "./schema";
-
-const shapeClass = "absolute rotate-[-36deg] rounded-[47%] bg-[linear-gradient(125deg,#101555_15%,#2742c4_52%,#309ee2_76%,#182b9e_94%)] shadow-[inset_-24px_-20px_65px_#0a144b85,0_20px_65px_#080e5870]";
+import { BlueArt } from "../blue-art";
 
 export default function LoginForm() {
   const [visible, setVisible] = useState(false);
@@ -57,18 +56,12 @@ export default function LoginForm() {
   }
 
   return (
-    <main className="grid min-h-svh grid-rows-[auto_1fr] bg-white p-2 font-['Segoe_UI',system-ui,sans-serif] text-[#11182b] [--login-accent:#3838d7] [&_:focus-visible]:outline-(--login-accent) min-[721px]:grid-cols-2 min-[721px]:grid-rows-none">
+    <main className="grid min-h-svh grid-rows-[auto_1fr] bg-white p-2 text-admin-ink min-[721px]:grid-cols-2 min-[721px]:grid-rows-none">
       <section
         className="relative isolate flex flex-col justify-between gap-7 overflow-hidden rounded-[18px] bg-[#10236a] p-[clamp(30px,5vw,80px)] text-white min-[721px]:gap-12 min-[721px]:rounded-3xl"
         aria-label="Ruang admin portofolio"
       >
-        <div
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_74%_66%,#279ddd_0%,transparent_35%),linear-gradient(152deg,#101b60_12%,#192dae_48%,#075db1_100%)]"
-          aria-hidden="true"
-        >
-          <div className={`${shapeClass} [inset:-55%_18%_52%_-56%]`} />
-          <div className={`${shapeClass} [inset:42%_-39%_-54%_24%]`} />
-        </div>
+        <BlueArt />
         <div>
           <p className="text-[0.9375rem] text-[#e1ecff]">Ruang admin</p>
           <p className="mt-3.5 max-w-[9em] text-[clamp(2.5rem,5vw,5.25rem)] leading-[1.02] font-semibold tracking-[-0.055em]">
@@ -88,7 +81,7 @@ export default function LoginForm() {
           <h1 id="login-title" className="text-[clamp(2rem,3.4vw,2.875rem)] leading-[1.12] font-[650] tracking-[-0.05em]">
             Masuk sebagai admin
           </h1>
-          <p className="mt-3 text-[#525d72]">Gunakan akun admin untuk melanjutkan.</p>
+          <p className="mt-3 text-admin-muted">Gunakan akun admin untuk melanjutkan.</p>
 
           <form className="mt-8 grid gap-5" method="post" noValidate onSubmit={handleSubmit}>
             <div className="grid gap-2">

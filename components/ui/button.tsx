@@ -5,8 +5,8 @@ type ButtonProps = ComponentProps<"button"> & {
 };
 
 const variants = {
-  primary: "min-h-[50px] rounded-[10px] bg-[#3838d7] px-3.5 text-white hover:bg-[#2929b1]",
-  text: "rounded-md px-2.5 text-[0.8125rem] text-[#3838d7]",
+  primary: "min-h-[50px] rounded-[10px] bg-admin-accent px-3.5 text-white hover:bg-admin-accent-hover",
+  text: "rounded-md px-2.5 text-[0.8125rem] text-admin-accent",
 };
 
 export function Button({

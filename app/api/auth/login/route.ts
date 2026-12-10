@@ -5,6 +5,7 @@ import { loginSchema } from "@/app/admin/login/schema";
 import {
   adminSessionCookie,
   adminSessionMaxAge,
+  adminSessionPath,
   createAdminToken,
 } from "@/app/admin/session";
 
@@ -51,7 +52,7 @@ export async function POST(request: Request) {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
-      path: "/admin",
+      path: adminSessionPath,
       maxAge: adminSessionMaxAge,
     });
     return response;

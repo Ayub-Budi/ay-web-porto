@@ -2,6 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
 export const adminSessionCookie = "admin_session";
+export const adminSessionPath = "/admin";
 export const adminSessionMaxAge = 60 * 60 * 8;
 const issuer = "ay-web-porto";
 const audience = "admin";
