@@ -4,6 +4,7 @@ import "remixicon/fonts/remixicon.css";
 
 export const metadata: Metadata = {
   title: "Dashboard admin",
+  icons: { icon: "/favicon.ico" },
   robots: { index: false, follow: false },
 };
 

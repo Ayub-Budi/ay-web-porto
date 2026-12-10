@@ -5,7 +5,8 @@ import { redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { ComingSoonBadge } from "@/components/ui/coming-soon-badge";
 import { Icon } from "@/components/ui/icon";
-import { adminSessionCookie, adminSessionPath } from "../session";
+import { adminSessionCookies } from "../session";
+import { DashboardNavLinks } from "./dashboard-nav-links";
 
 const navigation = [
   { icon: "briefcase-4-line", label: "Pengalaman" },
@@ -14,13 +15,16 @@ const navigation = [
 
 async function signOut() {
   "use server";
-  (await cookies()).set(adminSessionCookie, "", {
-    path: adminSessionPath,
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    maxAge: 0,
-  });
+  const cookieStore = await cookies();
+  for (const { name, path } of adminSessionCookies) {
+    cookieStore.set(name, "", {
+      path,
+      httpOnly: true,
+      secure: process.env.NODE_ENV === "production",
+      sameSite: "lax",
+      maxAge: 0,
+    });
+  }
   redirect("/admin/login");
 }
 
@@ -40,14 +44,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
           </Link>
 
           <nav aria-label="Navigasi admin" className="order-last flex w-full flex-wrap gap-1 lg:order-0 lg:mt-10 lg:grid lg:px-4">
-            <Link
-              href="/admin#ringkasan"
-              aria-current="page"
-              className="flex items-center gap-2 rounded-lg bg-indigo-50 px-3 py-2.5 text-sm font-medium text-admin-accent lg:gap-3"
-            >
-              <Icon name="dashboard-line" className="text-lg leading-none" />
-              Ringkasan
-            </Link>
+            <DashboardNavLinks />
             {navigation.map(({ icon, label }) => (
               <span
                 key={label}

@@ -1,8 +1,9 @@
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-export const adminSessionCookie = "admin_session";
-export const adminSessionPath = "/admin";
+const dashboardSession = { name: "admin_session", path: "/admin" };
+const apiSession = { name: "admin_api_session", path: "/api/admin" };
+export const adminSessionCookies = [dashboardSession, apiSession];
 export const adminSessionMaxAge = 60 * 60 * 8;
 const issuer = "ay-web-porto";
 const audience = "admin";
@@ -29,9 +30,17 @@ export async function createAdminToken(adminId: string) {
     .sign(key);
 }
 
-export async function readAdminSession() {
+export function readAdminSession() {
+  return readSession(dashboardSession.name);
+}
+
+export function readAdminApiSession() {
+  return readSession(apiSession.name);
+}
+
+async function readSession(cookieName: string) {
   const key = signingKey();
-  const token = (await cookies()).get(adminSessionCookie)?.value;
+  const token = (await cookies()).get(cookieName)?.value;
   if (!key || !token) return null;
 
   try {

@@ -3,9 +3,8 @@ import { compare } from "bcryptjs";
 import { NextResponse } from "next/server";
 import { loginSchema } from "@/app/admin/login/schema";
 import {
-  adminSessionCookie,
+  adminSessionCookies,
   adminSessionMaxAge,
-  adminSessionPath,
   createAdminToken,
 } from "@/app/admin/session";
 
@@ -48,13 +47,15 @@ export async function POST(request: Request) {
 
     const token = await createAdminToken(admin.id);
     const response = NextResponse.json({ success: true }, { headers });
-    response.cookies.set(adminSessionCookie, token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
-      path: adminSessionPath,
-      maxAge: adminSessionMaxAge,
-    });
+    for (const { name, path } of adminSessionCookies) {
+      response.cookies.set(name, token, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path,
+        maxAge: adminSessionMaxAge,
+      });
+    }
     return response;
   } catch {
     return NextResponse.json({ message: "Login sedang tidak tersedia. Coba lagi nanti." }, { status: 503, headers });
