@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, hasLocale, locales, type Locale } from "@/i18n/config";
+import { isShortLinkSlug } from "@/lib/short-link-slug";
 
 // Picks the best supported language from Accept-Language ("id-ID,id;q=0.9,en;q=0.8").
 function preferredLocale(header: string | null): Locale {
@@ -23,6 +24,12 @@ export function proxy(request: NextRequest) {
   if (hasPrefix) return;
 
   const url = request.nextUrl.clone();
+  const slug = pathname.slice(1);
+  if ((request.method === "GET" || request.method === "HEAD") && isShortLinkSlug(slug)) {
+    url.pathname = `/api/short-links/${slug}`;
+    return NextResponse.rewrite(url);
+  }
+
   const locale = preferredLocale(request.headers.get("accept-language"));
   url.pathname = `/${locale}${pathname === "/" ? "" : pathname}`;
   return NextResponse.redirect(url);
@@ -30,5 +37,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Skip Next internals, the admin, API routes and any file with an extension.
-  matcher: ["/((?!_next|admin|api|.*\\..*).*)"],
+  matcher: ["/((?!(?:_next|admin|api)(?:/|$)|.*\\..*).*)"],
 };

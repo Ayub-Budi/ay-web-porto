@@ -10,7 +10,6 @@ import { createNavigationStore } from "../state/navigation-store";
 import { useQuality } from "../state/quality-snapshot";
 import { useViewMode } from "../state/view-mode";
 import ContentPanel from "./ContentPanel";
-import SectionNav from "./SectionNav";
 import ImmersiveRoom from "./ImmersiveRoom";
 import RoomLoader from "./RoomLoader";
 import { createCalloutRegistry } from "../state/callout-registry";
@@ -103,13 +102,6 @@ export default function RoomExperience({
           {hotspot.panel}
         </ContentPanel>
       ))}
-
-      <SectionNav
-        hotspots={hotspots}
-        store={store}
-        onSelect={select}
-        label={dict.room.sectionsLabel}
-      />
     </div>
   );
 }

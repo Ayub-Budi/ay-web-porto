@@ -19,14 +19,23 @@
   --font-sans: var(--font-overpass);
 }
 
+@theme {
+  --color-admin-accent: #3838d7;
+  --color-admin-accent-hover: #2929b1;
+  --color-admin-ink: #11182b;
+  --color-admin-muted: #525d72;
+}
+
 html {
   scroll-behavior: smooth;
 }
 
-body {
-  background: var(--night);
-  color: var(--ink);
-  font-family: var(--font-overpass), sans-serif;
+@layer base {
+  body {
+    background: var(--night);
+    color: var(--ink);
+    font-family: var(--font-overpass), sans-serif;
+  }
 }
 
 :focus-visible {

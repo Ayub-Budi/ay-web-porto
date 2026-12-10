@@ -26,6 +26,7 @@ export async function generateMetadata({
   const dict = await getDictionary(lang);
   return {
     metadataBase: new URL(siteUrl),
+    icons: { icon: "/favicon.ico" },
     title: dict.meta.title,
     description: dict.meta.description,
     authors: [{ name: siteName }],
