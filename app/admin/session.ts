@@ -1,21 +1,47 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
-export async function readAdminSession() {
+export const adminSessionCookie = "admin_session";
+export const adminSessionMaxAge = 60 * 60 * 8;
+const issuer = "ay-web-porto";
+const audience = "admin";
+const algorithm = "HS256";
+
+function signingKey() {
   const secret = process.env.ADMIN_SESSION_SECRET;
-  const cookie = (await cookies()).get("admin_session")?.value;
-  if (!secret || Buffer.byteLength(secret) < 32 || !cookie) return null;
+  if (!secret || Buffer.byteLength(secret) < 32) return null;
+  return new TextEncoder().encode(secret);
+}
 
-  const match = /^([a-f0-9-]{36})\.(\d{1,16})\.([a-f0-9]{64})$/i.exec(cookie);
-  if (!match) return null;
+export async function createAdminToken(adminId: string) {
+  const key = signingKey();
+  if (!key) throw new Error("ADMIN_SESSION_SECRET is missing or too short");
 
-  const [, adminId, expiresAt, signature] = match;
-  if (Number(expiresAt) <= Date.now()) return null;
+  const issuedAt = Math.floor(Date.now() / 1000);
+  return new SignJWT({})
+    .setProtectedHeader({ alg: algorithm, typ: "JWT" })
+    .setIssuer(issuer)
+    .setAudience(audience)
+    .setSubject(adminId)
+    .setIssuedAt(issuedAt)
+    .setExpirationTime(issuedAt + adminSessionMaxAge)
+    .sign(key);
+}
 
-  const expected = createHmac("sha256", secret)
-    .update(`admin:${adminId}.${expiresAt}`)
-    .digest();
-  if (!timingSafeEqual(expected, Buffer.from(signature, "hex"))) return null;
+export async function readAdminSession() {
+  const key = signingKey();
+  const token = (await cookies()).get(adminSessionCookie)?.value;
+  if (!key || !token) return null;
 
-  return { adminId };
+  try {
+    const { payload } = await jwtVerify(token, key, {
+      algorithms: [algorithm],
+      issuer,
+      audience,
+      requiredClaims: ["sub", "iat", "exp"],
+    });
+    return payload.sub ? { adminId: payload.sub } : null;
+  } catch {
+    return null;
+  }
 }

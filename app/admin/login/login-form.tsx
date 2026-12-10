@@ -13,10 +13,12 @@ const shapeClass = "absolute rotate-[-36deg] rounded-[47%] bg-[linear-gradient(1
 export default function LoginForm() {
   const [visible, setVisible] = useState(false);
   const [status, setStatus] = useState("");
+  const [pending, setPending] = useState(false);
   const [errors, setErrors] = useState<{ identifier?: string[]; password?: string[] }>({});
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (pending) return;
     const formData = new FormData(event.currentTarget);
     const result = loginSchema.safeParse({
       identifier: formData.get("identifier") ?? "",
@@ -31,7 +33,27 @@ export default function LoginForm() {
     }
 
     setErrors({});
-    setStatus("Autentikasi admin belum terhubung.");
+    setStatus("");
+    setPending(true);
+
+    try {
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(result.data),
+      });
+      if (response.ok) {
+        window.location.replace("/admin");
+        return;
+      }
+
+      const body = await response.json();
+      setStatus(body.message ?? "Login gagal. Coba lagi.");
+    } catch {
+      setStatus("Login gagal. Coba lagi.");
+    }
+
+    setPending(false);
   }
 
   return (
@@ -118,8 +140,8 @@ export default function LoginForm() {
               )}
             </div>
 
-            <Button className="mt-1" type="submit">
-              Masuk
+            <Button className="mt-1" type="submit" disabled={pending}>
+              {pending ? "Sedang masuk…" : "Masuk"}
             </Button>
             <p className="min-h-6 text-sm text-red-700" role="status">{status}</p>
           </form>

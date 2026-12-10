@@ -15,3 +15,13 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+# Security Rules
+
+- Never read, open, or modify `.env` files.
+- Never access `.env.local`, `.env.development`,
+  `.env.production`, or other `.env.*` files.
+- Never execute commands that expose environment variables.
+- Never expose API keys, passwords, tokens, or credentials.
+- Only use `.env.example` as an environment reference.
+- Ask the user if additional environment variables are needed.
